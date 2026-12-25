@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* সোনালি (ডিফল্ট) — ডার্ক */
+:root{
+  --bg:#14100a; --bg2:#1d1710; --surface:#241c12; --surface2:#2d2316;
+  --ink:#f7ecd4; --muted:#c9b48c;
+  --gold:#d4a437; --gold2:#f0c75e; --gold-soft:#8a6a24;
+  --line:rgba(212,164,55,.28); --cream:#fbf3df;
+  --header-bg:rgba(20,16,10,.92); --input-bg:rgba(212,164,55,.06);
+  --wa-text:#8df0b3;
+  --accent-rgb:212,164,55; --accent-light:#f6d67c; --accent-dark:#a87c1f;
+  --on-accent:#241a05; --accent-on-dark:#f0c75e;
+  --gt1:#a87c1f; --gt2:#f6d67c; --gt3:#d4a437; --gt4:#ffe9a8;
+  /* ড্রপডাউন প্যানেল: ডার্ক মোডে পুরোপুরি সলিড গাঢ় কালো, লেখা সাদা */
+  --dd-bg:#100c07; --dd-ink:#ffffff; --dd-line:rgba(240,199,94,.42); --dd-hover:rgba(240,199,94,.16);
+  color-scheme:dark;
+}
+/* রাজকীয় লাল / মেরুন — ডার্ক */
+[data-color="maroon"]{
+  --bg:#160a0c; --bg2:#1f0e12; --surface:#2a1218; --surface2:#35171f;
+  --ink:#f9e8ea; --muted:#d3a7ae;
+  --gold:#c22e47; --gold2:#ff9db0; --gold-soft:#8e2438;
+  --line:rgba(214,69,92,.34); --cream:#fdf0f2;
+  --header-bg:rgba(22,10,12,.92); --input-bg:rgba(214,69,92,.07);
+  --accent-rgb:194,46,71; --accent-light:#e56b7f; --accent-dark:#7f1d2d;
+  --on-accent:#fff5f6; --accent-on-dark:#ff9db0;
+  --gt1:#8e2438; --gt2:#ff9db0; --gt3:#e56b7f; --gt4:#ffd6dd;
+}
+/* পান্না সবুজ — ডার্ক */
+[data-color="emerald"]{
+  --bg:#07130e; --bg2:#0b1d15; --surface:#0f241a; --surface2:#14301f;
+  --ink:#e6f5ec; --muted:#9fc7ae;
+  --gold:#1db877; --gold2:#5eeaa5; --gold-soft:#0f7a4d;
+  --line:rgba(29,184,119,.34); --cream:#ecfdf3;
+  --header-bg:rgba(7,19,14,.92); --input-bg:rgba(29,184,119,.07);
+  --accent-rgb:29,184,119; --accent-light:#5eeaa5; --accent-dark:#0b6b41;
+  --on-accent:#032012; --accent-on-dark:#5eeaa5;
+  --gt1:#0f7a4d; --gt2:#5eeaa5; --gt3:#1db877; --gt4:#c8f7dd;
+}
+/* রাজকীয় নীল — ডার্ক */
+[data-color="blue"]{
+  --bg:#080f1f; --bg2:#0c1730; --surface:#12203f; --surface2:#182a52;
+  --ink:#e8eefc; --muted:#a9bce0;
+  --gold:#3578e8; --gold2:#8ab6ff; --gold-soft:#1d4fa3;
+  --line:rgba(53,120,232,.38); --cream:#eef4ff;
+  --header-bg:rgba(8,15,31,.92); --input-bg:rgba(53,120,232,.08);
+  --accent-rgb:53,120,232; --accent-light:#7db1ff; --accent-dark:#1d4fa3;
+  --on-accent:#ffffff; --accent-on-dark:#8ab6ff;
+  --gt1:#1d4fa3; --gt2:#8ab6ff; --gt3:#3578e8; --gt4:#d6e6ff;
+}
+/* বেগুনি — ডার্ক */
+[data-color="purple"]{
+  --bg:#130a20; --bg2:#1a0f2e; --surface:#24143d; --surface2:#2e1b4d;
+  --ink:#f1eafd; --muted:#c0a9e0;
+  --gold:#7c4de8; --gold2:#c4a8ff; --gold-soft:#6d3fd4;
+  --line:rgba(124,77,232,.38); --cream:#f6f0ff;
+  --header-bg:rgba(19,10,32,.92); --input-bg:rgba(124,77,232,.08);
+  --accent-rgb:124,77,232; --accent-light:#b794ff; --accent-dark:#5b21b6;
+  --on-accent:#ffffff; --accent-on-dark:#c4a8ff;
+  --gt1:#6d3fd4; --gt2:#c4a8ff; --gt3:#8b5cf6; --gt4:#e6dbff;
+}
+/* গোলাপি — ডার্ক */
+[data-color="pink"]{
+  --bg:#1a0a12; --bg2:#240e19; --surface:#301222; --surface2:#3d182c;
+  --ink:#fdeaf2; --muted:#e0a9c2;
+  --gold:#db2777; --gold2:#ff9ec7; --gold-soft:#be2a72;
+  --line:rgba(219,39,119,.38); --cream:#fff0f6;
+  --header-bg:rgba(26,10,18,.92); --input-bg:rgba(219,39,119,.08);
+  --accent-rgb:219,39,119; --accent-light:#ff8fbf; --accent-dark:#a81c5c;
+  --on-accent:#ffffff; --accent-on-dark:#ff9ec7;
+  --gt1:#be2a72; --gt2:#ff9ec7; --gt3:#ec4899; --gt4:#ffd6e7;
+}
+/* কালো-রুপালি — ডার্ক */
+[data-color="silver"]{
+  --bg:#0a0a0c; --bg2:#121215; --surface:#1a1a1e; --surface2:#232329;
+  --ink:#f2f2f5; --muted:#b8b8c2;
+  --gold:#c0c6d1; --gold2:#e8ecf3; --gold-soft:#8a919e;
+  --line:rgba(192,198,209,.34); --cream:#fafafa;
+  --header-bg:rgba(10,10,12,.92); --input-bg:rgba(192,198,209,.07);
+  --accent-rgb:192,198,209; --accent-light:#eef1f6; --accent-dark:#7d8593;
+  --on-accent:#111318; --accent-on-dark:#e8ecf3;
+  --gt1:#7d8593; --gt2:#eef1f6; --gt3:#c0c6d1; --gt4:#ffffff;
+}
+/* সোনালি — লাইট */
+[data-theme="light"]{
+  --bg:#fff7e0; --bg2:#ffefc4; --surface:#fffdf6; --surface2:#fff1cf;
+  --ink:#2e2108; --muted:#6f5a33;
+  --gold:#d4a437; --gold2:#8a5f00; --gold-soft:#a87c1f;
+  --line:rgba(150,105,15,.38); --cream:#3a2a0e;
+  --header-bg:rgba(255,248,227,.95); --input-bg:rgba(212,164,55,.12);
+  --wa-text:#0b6b32;
+  --accent-rgb:212,164,55; --accent-light:#f6d67c; --accent-dark:#a87c1f;
+  --on-accent:#241a05; --accent-on-dark:#f0c75e;
+  --gt1:#8a5f00; --gt2:#c9971c; --gt3:#9a6d08; --gt4:#b8860b;
+  /* ড্রপডাউন প্যানেল: লাইট মোডে পুরোপুরি সলিড সাদা, লেখা কালো */
+  --dd-bg:#ffffff; --dd-ink:#141414; --dd-line:rgba(20,20,20,.20); --dd-hover:rgba(20,20,20,.07);
+  color-scheme:light;
+}
+/* মেরুন — লাইট */
+[data-theme="light"][data-color="maroon"]{
+  --bg:#fff0f2; --bg2:#ffe0e6; --surface:#fffafa; --surface2:#ffe8ec;
+  --ink:#3d0f18; --muted:#7d4450;
+  --gold:#b0233c; --gold2:#8e1b30; --gold-soft:#7f1d2d;
+  --line:rgba(150,30,55,.38); --cream:#4a1220;
+  --header-bg:rgba(255,242,244,.95); --input-bg:rgba(176,35,60,.10);
+  --accent-rgb:176,35,60; --accent-light:#d94f68; --accent-dark:#7f1d2d;
+  --on-accent:#ffffff; --accent-on-dark:#ff9db0;
+  --gt1:#7f1d2d; --gt2:#c22e47; --gt3:#8e1b30; --gt4:#a82640;
+}
+/* পান্না সবুজ — লাইট */
+[data-theme="light"][data-color="emerald"]{
+  --bg:#eafaf1; --bg2:#d3f4e0; --surface:#fbfffc; --surface2:#e0f7ea;
+  --ink:#0a2e1c; --muted:#3f6b52;
+  --gold:#0e9f63; --gold2:#07704a; --gold-soft:#0b6b41;
+  --line:rgba(10,110,70,.38); --cream:#0d3520;
+  --header-bg:rgba(240,253,245,.95); --input-bg:rgba(14,159,99,.10);
+  --accent-rgb:14,159,99; --accent-light:#34c98a; --accent-dark:#07704a;
+  --on-accent:#022c1a; --accent-on-dark:#5eeaa5;
+  --gt1:#07704a; --gt2:#0e9f63; --gt3:#065f3e; --gt4:#0b8a57;
+}
+/* রাজকীয় নীল — লাইট */
+[data-theme="light"][data-color="blue"]{
+  --bg:#eaf2ff; --bg2:#d7e6ff; --surface:#fbfdff; --surface2:#e3eeff;
+  --ink:#0d2149; --muted:#465f8a;
+  --gold:#2563eb; --gold2:#1d4fa3; --gold-soft:#1e40af;
+  --line:rgba(37,99,235,.38); --cream:#122a57;
+  --header-bg:rgba(242,247,255,.95); --input-bg:rgba(37,99,235,.10);
+  --accent-rgb:37,99,235; --accent-light:#5b93f5; --accent-dark:#1d4fa3;
+  --on-accent:#ffffff; --accent-on-dark:#8ab6ff;
+  --gt1:#1d4fa3; --gt2:#2563eb; --gt3:#173f8a; --gt4:#2f6fe4;
+}
+/* বেগুনি — লাইট */
+[data-theme="light"][data-color="purple"]{
+  --bg:#f3edff; --bg2:#e6dbff; --surface:#fdfbff; --surface2:#efe7ff;
+  --ink:#2a1452; --muted:#5f4a8a;
+  --gold:#7c3aed; --gold2:#5b21b6; --gold-soft:#6d28d9;
+  --line:rgba(124,58,237,.38); --cream:#331a63;
+  --header-bg:rgba(248,244,255,.95); --input-bg:rgba(124,58,237,.10);
+  --accent-rgb:124,58,237; --accent-light:#a678f5; --accent-dark:#5b21b6;
+  --on-accent:#ffffff; --accent-on-dark:#c4a8ff;
+  --gt1:#5b21b6; --gt2:#7c3aed; --gt3:#4c1d95; --gt4:#6d28d9;
+}
+/* গোলাপি — লাইট */
+[data-theme="light"][data-color="pink"]{
+  --bg:#fff0f6; --bg2:#ffdcec; --surface:#fffafc; --surface2:#ffe6f1;
+  --ink:#471127; --muted:#8a4a68;
+  --gold:#db2777; --gold2:#a81c5c; --gold-soft:#be185d;
+  --line:rgba(219,39,119,.38); --cream:#571638;
+  --header-bg:rgba(255,243,248,.95); --input-bg:rgba(219,39,119,.10);
+  --accent-rgb:219,39,119; --accent-light:#f472b6; --accent-dark:#a81c5c;
+  --on-accent:#ffffff; --accent-on-dark:#ff9ec7;
+  --gt1:#a81c5c; --gt2:#db2777; --gt3:#8f1750; --gt4:#be185d;
+}
+/* কালো-রুপালি — লাইট */
+[data-theme="light"][data-color="silver"]{
+  --bg:#f4f4f6; --bg2:#e6e7eb; --surface:#ffffff; --surface2:#eeeef1;
+  --ink:#17181c; --muted:#555963;
+  --gold:#9aa1ad; --gold2:#4b5563; --gold-soft:#6b7280;
+  --line:rgba(90,98,110,.42); --cream:#1f2229;
+  --header-bg:rgba(250,250,251,.95); --input-bg:rgba(107,114,128,.10);
+  --accent-rgb:154,161,173; --accent-light:#d4d9e1; --accent-dark:#6b7280;
+  --on-accent:#111318; --accent-on-dark:#e8ecf3;
+  --gt1:#4b5563; --gt2:#8a919e; --gt3:#5b6470; --gt4:#767f8c;
+}
+/* ===== মাল্টি-কালার থিম (ডার্ক) ===== */
+/* সোনালি + মেরুন + ক্রিম */
+[data-color="multi-gold-maroon"]{
+  --bg:#1a0f0a; --bg2:#241410; --surface:#2e1712; --surface2:#3a1d16;
+  --ink:#fdf3df; --muted:#e3c9a8;
+  --gold:#d4a437; --gold2:#ff9db0; --gold-soft:#8e2438;
+  --line:rgba(212,164,55,.42); --cream:#fff3d6;
+  --header-bg:rgba(26,15,10,.94); --input-bg:rgba(212,164,55,.08);
+  --accent-rgb:212,164,55; --accent-light:#f6d67c; --accent-dark:#8e2438;
+  --on-accent:#2a1408; --accent-on-dark:#f6d67c;
+  --gt1:#d4a437; --gt2:#ff9db0; --gt3:#e56b7f; --gt4:#fff3d6;
+  --sec-a:#f0c75e; --sec-a-rgb:240,199,94;
+  --sec-b:#ff9db0; --sec-b-rgb:229,107,127;
+  --sec-c:#f6e3b8; --sec-c-rgb:246,227,184;
+}
+/* পান্না সবুজ + সোনালি + সাদা */
+[data-color="multi-emerald-gold"]{
+  --bg:#07130e; --bg2:#0b1d15; --surface:#0f241a; --surface2:#14301f;
+  --ink:#eefaf2; --muted:#b8d8c2;
+  --gold:#d4a437; --gold2:#5eeaa5; --gold-soft:#0f7a4d;
+  --line:rgba(212,164,55,.42); --cream:#ffffff;
+  --header-bg:rgba(7,19,14,.94); --input-bg:rgba(29,184,119,.09);
+  --accent-rgb:212,164,55; --accent-light:#f6d67c; --accent-dark:#0b6b41;
+  --on-accent:#241a05; --accent-on-dark:#5eeaa5;
+  --gt1:#1db877; --gt2:#f6d67c; --gt3:#d4a437; --gt4:#ffffff;
+  --sec-a:#2fd48c; --sec-a-rgb:47,212,140;
+  --sec-b:#f0c75e; --sec-b-rgb:240,199,94;
+  --sec-c:#ffffff; --sec-c-rgb:255,255,255;
+}
+/* রাজকীয় নীল + গোলাপি + সোনালি */
+[data-color="multi-blue-pink"]{
+  --bg:#0d1026; --bg2:#141838; --surface:#1a1f45; --surface2:#222857;
+  --ink:#f2ecff; --muted:#c3bce0;
+  --gold:#db2777; --gold2:#8ab6ff; --gold-soft:#1d4fa3;
+  --line:rgba(219,39,119,.42); --cream:#fdf0f6;
+  --header-bg:rgba(13,16,38,.94); --input-bg:rgba(53,120,232,.10);
+  --accent-rgb:219,39,119; --accent-light:#ff8fbf; --accent-dark:#a81c5c;
+  --on-accent:#ffffff; --accent-on-dark:#ff9ec7;
+  --gt1:#6ea8ff; --gt2:#ff8fbf; --gt3:#ec4899; --gt4:#f6d67c;
+  --sec-a:#6ea8ff; --sec-a-rgb:110,168,255;
+  --sec-b:#ff8fbf; --sec-b-rgb:255,143,191;
+  --sec-c:#f0c75e; --sec-c-rgb:240,199,94;
+}
+/* বেগুনি + গোলাপি + সোনালি */
+[data-color="multi-purple-pink"]{
+  --bg:#180a24; --bg2:#211031; --surface:#2b1540; --surface2:#371c52;
+  --ink:#fbefff; --muted:#d8bce0;
+  --gold:#7c4de8; --gold2:#ff9ec7; --gold-soft:#6d3fd4;
+  --line:rgba(219,39,119,.40); --cream:#fff0f6;
+  --header-bg:rgba(24,10,36,.94); --input-bg:rgba(124,77,232,.10);
+  --accent-rgb:124,77,232; --accent-light:#b794ff; --accent-dark:#5b21b6;
+  --on-accent:#ffffff; --accent-on-dark:#ff9ec7;
+  --gt1:#b794ff; --gt2:#ff8fbf; --gt3:#ec4899; --gt4:#f6d67c;
+  --sec-a:#b794ff; --sec-a-rgb:183,148,255;
+  --sec-b:#ff8fbf; --sec-b-rgb:255,143,191;
+  --sec-c:#f0c75e; --sec-c-rgb:240,199,94;
+}
+/* লাল + সবুজ + সোনালি */
+[data-color="multi-red-green"]{
+  --bg:#140f0a; --bg2:#1d150e; --surface:#261b12; --surface2:#312216;
+  --ink:#fdf3e3; --muted:#d8c8a8;
+  --gold:#c22e2e; --gold2:#5eeaa5; --gold-soft:#0f7a4d;
+  --line:rgba(212,164,55,.42); --cream:#fff7e0;
+  --header-bg:rgba(20,15,10,.94); --input-bg:rgba(194,46,46,.09);
+  --accent-rgb:194,46,46; --accent-light:#ff8a80; --accent-dark:#7f1d1d;
+  --on-accent:#ffffff; --accent-on-dark:#f6d67c;
+  --gt1:#ff7b72; --gt2:#4ade80; --gt3:#1db877; --gt4:#f6d67c;
+  --sec-a:#ff7b72; --sec-a-rgb:255,123,114;
+  --sec-b:#4ade80; --sec-b-rgb:74,222,128;
+  --sec-c:#f0c75e; --sec-c-rgb:240,199,94;
+}
+/* ===== মাল্টি-কালার থিম (লাইট) ===== */
+[data-theme="light"][data-color="multi-gold-maroon"]{
+  --bg:#fff6e3; --bg2:#ffe9d6; --surface:#fffdf6; --surface2:#ffedd9;
+  --ink:#3d1420; --muted:#7a4a3a;
+  --gold:#c9971c; --gold2:#8e1b30; --gold-soft:#8e2438;
+  --line:rgba(150,105,15,.42); --cream:#4a1220;
+  --header-bg:rgba(255,246,227,.96); --input-bg:rgba(201,151,28,.12);
+  --accent-rgb:201,151,28; --accent-light:#f6d67c; --accent-dark:#8e2438;
+  --on-accent:#2a1408; --accent-on-dark:#f6d67c;
+  --gt1:#9a6d08; --gt2:#a82640; --gt3:#8e1b30; --gt4:#b8860b;
+  --sec-a:#9a6d08; --sec-a-rgb:212,164,55;
+  --sec-b:#a82640; --sec-b-rgb:168,38,64;
+  --sec-c:#8a5f00; --sec-c-rgb:246,227,184;
+}
+[data-theme="light"][data-color="multi-emerald-gold"]{
+  --bg:#f2fbf4; --bg2:#e2f6e8; --surface:#ffffff; --surface2:#eafaf1;
+  --ink:#0a2e1c; --muted:#3f6b52;
+  --gold:#c9971c; --gold2:#07704a; --gold-soft:#0b6b41;
+  --line:rgba(150,105,15,.40); --cream:#0d3520;
+  --header-bg:rgba(242,251,244,.96); --input-bg:rgba(14,159,99,.10);
+  --accent-rgb:201,151,28; --accent-light:#f6d67c; --accent-dark:#07704a;
+  --on-accent:#241a05; --accent-on-dark:#5eeaa5;
+  --gt1:#07704a; --gt2:#c9971c; --gt3:#9a6d08; --gt4:#0e9f63;
+  --sec-a:#07704a; --sec-a-rgb:14,159,99;
+  --sec-b:#9a6d08; --sec-b-rgb:212,164,55;
+  --sec-c:#5b6470; --sec-c-rgb:190,200,210;
+}
+[data-theme="light"][data-color="multi-blue-pink"]{
+  --bg:#f0f4ff; --bg2:#ffe6f1; --surface:#ffffff; --surface2:#eef2ff;
+  --ink:#1c1a4d; --muted:#4a4a7a;
+  --gold:#db2777; --gold2:#1d4fa3; --gold-soft:#1e40af;
+  --line:rgba(219,39,119,.40); --cream:#2a1a4d;
+  --header-bg:rgba(240,244,255,.96); --input-bg:rgba(37,99,235,.10);
+  --accent-rgb:219,39,119; --accent-light:#f472b6; --accent-dark:#a81c5c;
+  --on-accent:#ffffff; --accent-on-dark:#ff9ec7;
+  --gt1:#2563eb; --gt2:#db2777; --gt3:#a81c5c; --gt4:#9a6d08;
+  --sec-a:#2563eb; --sec-a-rgb:37,99,235;
+  --sec-b:#c2185b; --sec-b-rgb:219,39,119;
+  --sec-c:#9a6d08; --sec-c-rgb:212,164,55;
+}
+[data-theme="light"][data-color="multi-purple-pink"]{
+  --bg:#faf0ff; --bg2:#ffe6f1; --surface:#ffffff; --surface2:#f5eaff;
+  --ink:#38124d; --muted:#6b4a7a;
+  --gold:#7c3aed; --gold2:#a81c5c; --gold-soft:#6d28d9;
+  --line:rgba(219,39,119,.38); --cream:#471127;
+  --header-bg:rgba(250,240,255,.96); --input-bg:rgba(124,58,237,.10);
+  --accent-rgb:124,58,237; --accent-light:#a678f5; --accent-dark:#5b21b6;
+  --on-accent:#ffffff; --accent-on-dark:#ff9ec7;
+  --gt1:#6d28d9; --gt2:#db2777; --gt3:#a81c5c; --gt4:#9a6d08;
+  --sec-a:#6d28d9; --sec-a-rgb:124,58,237;
+  --sec-b:#c2185b; --sec-b-rgb:219,39,119;
+  --sec-c:#9a6d08; --sec-c-rgb:212,164,55;
+}
+[data-theme="light"][data-color="multi-red-green"]{
+  --bg:#fff7e8; --bg2:#e6f7ea; --surface:#ffffff; --surface2:#fff1d6;
+  --ink:#3d1414; --muted:#6b4a3a;
+  --gold:#b91c1c; --gold2:#07704a; --gold-soft:#0b6b41;
+  --line:rgba(150,105,15,.42); --cream:#471111;
+  --header-bg:rgba(255,247,232,.96); --input-bg:rgba(185,28,28,.09);
+  --accent-rgb:185,28,28; --accent-light:#f87171; --accent-dark:#7f1d1d;
+  --on-accent:#ffffff; --accent-on-dark:#f6d67c;
+  --gt1:#b91c1c; --gt2:#15803d; --gt3:#07704a; --gt4:#9a6d08;
+  --sec-a:#b91c1c; --sec-a-rgb:220,38,38;
+  --sec-b:#15803d; --sec-b-rgb:22,163,74;
+  --sec-c:#9a6d08; --sec-c-rgb:212,164,55;
+}
+/* মাল্টি-কালার: header এক রং, section অনুযায়ী আলাদা background/heading/ফ্রেম */
+[data-color^="multi-"] header{
+  background:linear-gradient(90deg,rgba(var(--sec-a-rgb),.34),rgba(var(--sec-b-rgb),.34),rgba(var(--sec-c-rgb),.30)),var(--header-bg);
+  border-bottom:2px solid rgba(var(--sec-b-rgb),.55);
+}
+[data-color^="multi-"] #home{
+  background:linear-gradient(135deg,rgba(var(--sec-a-rgb),.20),rgba(var(--sec-b-rgb),.13) 55%,rgba(var(--sec-c-rgb),.18));
+  border:1px solid rgba(var(--sec-a-rgb),.50); border-radius:2rem;
+  padding-inline:1.25rem; margin-top:1rem;
+}
+[data-color^="multi-"] #about{
+  background:linear-gradient(160deg,rgba(var(--sec-b-rgb),.17),rgba(var(--sec-c-rgb),.10));
+  border:1px solid rgba(var(--sec-b-rgb),.50); border-radius:2rem;
+  padding-inline:1.25rem; margin-top:1rem;
+}
+[data-color^="multi-"] #skills{
+  background:linear-gradient(160deg,rgba(var(--sec-c-rgb),.17),rgba(var(--sec-a-rgb),.10));
+  border:1px solid rgba(var(--sec-c-rgb),.55); border-radius:2rem;
+  padding:2.5rem 1.25rem; margin-top:1rem;
+}
+[data-color^="multi-"] #work{
+  background:linear-gradient(160deg,rgba(var(--sec-a-rgb),.15),rgba(var(--sec-b-rgb),.12));
+  border:1px solid rgba(var(--sec-a-rgb),.50); border-radius:2rem;
+  padding-inline:1.25rem; margin-top:1rem;
+}
+[data-color^="multi-"] #contact{
+  background:linear-gradient(160deg,rgba(var(--sec-b-rgb),.15),rgba(var(--sec-a-rgb),.10));
+  border:1px solid rgba(var(--sec-b-rgb),.50); border-radius:2rem;
+  padding-inline:1.25rem; margin-top:1rem;
+}
+[data-color^="multi-"] #about h2{color:var(--sec-b)}
+[data-color^="multi-"] #skills h2{color:var(--sec-c)}
+[data-color^="multi-"] #work h2{color:var(--sec-a)}
+[data-color^="multi-"] #contact h2{color:var(--sec-b)}
+[data-color^="multi-"] #about .card{border-color:rgba(var(--sec-b-rgb),.60)}
+[data-color^="multi-"] #skills .card{border-color:rgba(var(--sec-c-rgb),.65)}
+[data-color^="multi-"] #work .card{border-color:rgba(var(--sec-a-rgb),.60)}
+[data-color^="multi-"] #contact .card{border-color:rgba(var(--sec-b-rgb),.60)}
+[data-color^="multi-"] .gold-line{
+  background:linear-gradient(90deg,transparent,var(--sec-a),var(--sec-b),var(--sec-c),transparent);
+  height:2px;
+}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif}
+.font-serif-bn{font-family:'Noto Serif Bengali',Georgia,serif}
+.gold-text{background:linear-gradient(100deg,var(--gt1),var(--gt2) 45%,var(--gt3) 70%,var(--gt4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold-line{background:linear-gradient(90deg,transparent,var(--gold),transparent);height:1px}
+.card{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:rgba(var(--accent-rgb),.08)}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+img{-webkit-user-drag:none}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.slider-slide{animation:slideIn .5s ease-out}
+@keyframes menuItemIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.menu-item{animation:menuItemIn .22s cubic-bezier(.22,1,.36,1) both}
+/* ড্রপডাউন প্যানেল: কোনো transparency/blur নেই — ডার্কে সলিড কালো, লাইটে সলিড সাদা */
+@keyframes dropdownIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.dropdown-panel{
+  background:var(--dd-bg);
+  color:var(--dd-ink);
+  border:1px solid var(--dd-line);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),0 6px 18px rgba(0,0,0,.45);
+  transform-origin:top right;
+  animation:dropdownIn .18s cubic-bezier(.22,1,.36,1) both;
+  overscroll-behavior:contain;
+}
+/* প্রতিটা আইটেমের মাঝে হালকা divider লাইন */
+.dropdown-panel > * + *{border-top:1px solid var(--dd-line)}
